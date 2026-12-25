@@ -2,11 +2,17 @@ import { fileURLToPath } from 'node:url';
 import { AttachmentBuilder, Client, EmbedBuilder, Events, GatewayIntentBits, Partials } from 'discord.js';
 import type { User } from 'discord.js';
 import * as config from './config.ts';
+import { registerGuessWord } from './games/guess-word/index.ts';
 
 const JOIN_IMAGE = fileURLToPath(new URL('../images/join.png', import.meta.url));
 
 const client = new Client({
-  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent,
+  ],
   // Without this, leaves are missed for members who aren't in the cache.
   partials: [Partials.GuildMember],
 });
@@ -53,5 +59,7 @@ client.on(Events.GuildMemberRemove, async (member) => {
   console.log(`${member.user.tag} left`);
   await sendMemberEmbed(member.user, 'مع السلامة!', `هنفتقدك يا **${member.user.tag}**`);
 });
+
+registerGuessWord(client);
 
 client.login(process.env.DISCORD_TOKEN);
