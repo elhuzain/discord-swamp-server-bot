@@ -46,12 +46,12 @@ client.once(Events.ClientReady, (readyClient) => {
 
 client.on(Events.GuildMemberAdd, async (member) => {
   console.log(`${member.user.tag} joined`);
-  await sendMemberEmbed(member.user, 'Welcome!', `${member} joined the server.`, JOIN_IMAGE);
+  await sendMemberEmbed(member.user, 'أهلاً وسهلاً!', `السيرفر نوّر بيك يا ${member}`, JOIN_IMAGE);
 });
 
 client.on(Events.GuildMemberRemove, async (member) => {
   console.log(`${member.user.tag} left`);
-  await sendMemberEmbed(member.user, 'Goodbye!', `**${member.user.tag}** left the server.`);
+  await sendMemberEmbed(member.user, 'مع السلامة!', `هنفتقدك يا **${member.user.tag}**`);
 });
 
 client.login(process.env.DISCORD_TOKEN);
