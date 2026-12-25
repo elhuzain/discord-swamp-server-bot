@@ -4,6 +4,8 @@ import { GUILD_ID } from '../../config.ts';
 import { Game } from './game.ts';
 import { askGemini } from './gemini.ts';
 
+const MAX_QUESTION_WORDS = 10;
+
 const game = new Game();
 
 export function registerGuessWord(client: Client): void {
@@ -56,6 +58,11 @@ export function registerGuessWord(client: Client): void {
 
     const question = message.content.slice('سؤال:'.length).trim();
     if (!question) return;
+
+    if (question.split(/\s+/).length > MAX_QUESTION_WORDS) {
+      await message.reply(`السؤال طويل أوي! آخرك ${MAX_QUESTION_WORDS} كلمات`).catch(console.error);
+      return;
+    }
 
     const reply = await message.reply('جايلك اهو..').catch(console.error);
     if (!reply) return;
