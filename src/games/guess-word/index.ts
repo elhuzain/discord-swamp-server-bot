@@ -6,6 +6,15 @@ import { askGemini } from './gemini.ts';
 
 const MAX_QUESTION_WORDS = 10;
 
+const START_MESSAGE = `**اللعبة بدأت!** 🐸
+أنا بفكر في كلمة، وعليكم تعرفوها.
+
+**سؤال:** اسألني عن الكلمة وأنا هجاوبك
+مثال: \`سؤال: هل هو حيوان؟\`
+
+**خمن:** لو عرفت الكلمة، قول تخمينك
+مثال: \`خمن: قطة\``;
+
 const game = new Game();
 
 export function registerGuessWord(client: Client): void {
@@ -23,7 +32,7 @@ export function registerGuessWord(client: Client): void {
     }
 
     game.start(interaction.user.id);
-    await interaction.reply('اللعبة بدأت!');
+    await interaction.reply(START_MESSAGE);
   });
 
   client.on(Events.InteractionCreate, async (interaction) => {
@@ -64,7 +73,7 @@ export function registerGuessWord(client: Client): void {
       return;
     }
 
-    const reply = await message.reply('جايلك اهو..').catch(console.error);
+    const reply = await message.reply('جايلك اهو.. <a:loading:1586168914528829682>').catch(console.error);
     if (!reply) return;
 
     try {
