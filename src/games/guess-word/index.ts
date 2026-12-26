@@ -1,6 +1,6 @@
 import { Events, MessageFlags } from 'discord.js';
 import type { Client } from 'discord.js';
-import { GUILD_ID } from '../../config.ts';
+import { GUILD_ID, icons } from '../../config.ts';
 import { Game } from './game.ts';
 import { askGemini } from './gemini.ts';
 
@@ -59,7 +59,7 @@ export function registerGuessWord(client: Client): void {
     game.guesses.push(guess);
     const correct = game.isCorrect(guess);
     if (correct) game.endGame();
-    await message.reply(correct ? `صح! الكلمة هي ${game.secretWord.word}` : 'غلط').catch(console.error);
+    await message.reply(correct ? `${icons.check} صح! الكلمة هي ${game.secretWord.word}` : `${icons.x} غلط`).catch(console.error);
   });
 
   client.on(Events.MessageCreate, async (message) => {
@@ -73,7 +73,7 @@ export function registerGuessWord(client: Client): void {
       return;
     }
 
-    const reply = await message.reply('جايلك اهو.. <a:loading:1586168914528829682>').catch(console.error);
+    const reply = await message.reply(`جايلك اهو.. ${icons.loading}`).catch(console.error);
     if (!reply) return;
 
     try {

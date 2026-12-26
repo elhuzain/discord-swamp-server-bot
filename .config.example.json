@@ -2,5 +2,10 @@
   "CLIENT_ID": "",
   "GUILD_ID": "",
   "WELCOME_CHANNEL_ID": "",
-  "EMBED_COLOR": "f5f0dc"
+  "EMBED_COLOR": "f5f0dc",
+  "icons": {
+    "x": "<:x_:1586175429608345690>",
+    "loading": "<a:loading:1586168914528829682>",
+    "check": "<:check:1586175383156297862>"
+  }
 }
