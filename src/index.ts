@@ -63,7 +63,14 @@ client.once(Events.ClientReady, (readyClient) => {
 
 client.on(Events.GuildMemberAdd, async (member) => {
   console.log(`${member.user.tag} joined`);
-  await sendMemberEmbed(member.user, 'أهلاً وسهلاً!', `السيرفر نوّر بيك يا ${member}`, JOIN_IMAGE);
+  const description = [
+    `السيرفر نوّر بيك يا ${member}`,
+    'مبسوطين إنك معانا، والمستنقع بيتك ومطرحك! 🐸',
+    '',
+    `قبل أي حاجة، ياريت قراية القوانين في <#${config.RULES_CHANNEL_ID}>`,
+    `وبعدها مستنيين سلامك علينا في <#${config.CHAT_CHANNEL_ID}>`,
+  ].join('\n');
+  await sendMemberEmbed(member.user, 'أهلاً وسهلاً!', description, JOIN_IMAGE);
 });
 
 client.on(Events.GuildMemberRemove, async (member) => {

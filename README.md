@@ -58,6 +58,8 @@ Neither file is committed to git.
 | `CLIENT_ID` | The application ID, from the Developer Portal |
 | `GUILD_ID` | Your server's ID |
 | `WELCOME_CHANNEL_ID` | The channel for welcome and goodbye messages |
+| `RULES_CHANNEL_ID` | The rules channel, linked in the welcome message |
+| `CHAT_CHANNEL_ID` | The main chat channel, linked in the welcome message |
 | `EMBED_COLOR` | The color of the bot's embeds, as a hex code |
 | `icons` | The emojis used in replies. The bot must be in the server they come from |
 | `games` | The number of attempts and questions per round |
