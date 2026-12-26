@@ -2,14 +2,10 @@ import { fileURLToPath } from 'node:url';
 import { EmbedBuilder, MessageFlags } from 'discord.js';
 import type { Command } from '../command.ts';
 import { EMBED_COLOR, rules } from '../config.ts';
+import { alignRight } from '../shared/lib.ts';
 
 const RULES_IMAGE = fileURLToPath(new URL('../../images/rules.png', import.meta.url));
 const SEPARATOR_IMAGE = fileURLToPath(new URL('../../images/separator.png', import.meta.url));
-
-// Starts the line with an invisible right-to-left mark, so Discord aligns it to the right.
-function alignRight(text: string): string {
-  return `\u200F${text}`;
-}
 
 export default {
   name: 'send-rules',
