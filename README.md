@@ -1,0 +1,104 @@
+# Swamp Bot
+
+A Discord bot for a single server, built with [discord.js](https://discord.js.org) and TypeScript.
+
+## Features
+
+- **Welcome and goodbye messages** when members join or leave.
+- **Guess the word**, a group game where players question the bot, which answers using Google Gemini.
+- **Server rules**, posted by an admin with one command.
+- **Bulk message deletion** for admins.
+
+## Commands
+
+| Command | Who | What it does |
+|---|---|---|
+| `/خمن` | Everyone | Starts a round of guess the word |
+| `/استسلام` | Whoever started the round | Ends the round and reveals the word |
+| `/rules` | Admins | Posts the server rules in the current channel |
+| `/purge count` | Admins | Deletes the last 1 to 100 messages in the channel. Skips messages older than 14 days, which Discord doesn't allow deleting in bulk |
+
+## Setup
+
+You need [Node.js](https://nodejs.org) 22.18 or newer, which runs TypeScript directly, so there is no build step.
+
+### 1. Create the bot
+
+In the [Discord Developer Portal](https://discord.com/developers/applications), create an application, then:
+
+1. Under **Bot**, turn on **Server Members Intent** and **Message Content Intent**. The bot can't log in without them.
+2. Invite it to your server with the `bot` and `applications.commands` scopes.
+3. Give it these permissions: View Channels, Send Messages, Embed Links, Attach Files, Read Message History, Manage Messages and Use External Emojis.
+
+### 2. Install
+
+```sh
+git clone https://github.com/elhuzain/discord-swamp-server-bot.git
+cd discord-swamp-server-bot
+npm ci
+cp .env.example .env
+cp .config.example.json config.json
+```
+
+### 3. Configure
+
+Neither file is committed to git.
+
+**`.env`** holds the secrets:
+
+| Key | Where to find it |
+|---|---|
+| `DISCORD_TOKEN` | Developer Portal > Bot > Reset Token |
+| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com) > API keys |
+
+**`config.json`** holds everything else:
+
+| Key | What it is |
+|---|---|
+| `CLIENT_ID` | The application ID, from the Developer Portal |
+| `GUILD_ID` | Your server's ID |
+| `WELCOME_CHANNEL_ID` | The channel for welcome and goodbye messages |
+| `EMBED_COLOR` | The color of the bot's embeds, as a hex code |
+| `icons` | The emojis used in replies. The bot must be in the server they come from |
+| `games` | The number of attempts and questions per round |
+| `rules` | The title and description of each rule, up to 10 |
+
+To copy IDs, turn on **Developer Mode** in Discord's advanced settings, then right-click a server or channel.
+
+### 4. Run
+
+```sh
+npm run start
+```
+
+Slash commands are registered each time the bot starts. Restart it after changing the code or `config.json`.
+
+## Project structure
+
+```
+images/               Images used in messages
+src/
+  index.ts            Starts the bot, sends welcome messages, loads commands
+  command.ts          The shape of a command file
+  commands/           One file per slash command
+  games/guess-word/   The game: its commands, messages, state and word list
+  shared/             Config, Gemini and helper functions
+```
+
+## Adding a command
+
+Create a file in `src/commands/` and restart the bot. It is loaded automatically.
+
+```ts
+import type { Command } from '../command.ts';
+
+export default {
+  name: 'ping',
+  description: 'بيرد عليك',
+  async run(interaction) {
+    await interaction.reply('pong!');
+  },
+} satisfies Command;
+```
+
+Two fields are optional: `adminOnly: true` limits the command to admins, and `options` adds inputs, as in `purge.ts`.
