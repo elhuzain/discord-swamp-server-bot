@@ -89,11 +89,11 @@ for (const file of await readdir(commandsFolder)) {
 
 // Register commands
 client.once(Events.ClientReady, async (readyClient) => {
-  for (const { name, description, adminOnly } of commands.values()) {
+  for (const { name, description, adminOnly, options } of commands.values()) {
     try {
       // Added one by one, because the guess-word game registers its own commands.
       await readyClient.application.commands.create(
-        { name, description, defaultMemberPermissions: adminOnly ? PermissionFlagsBits.Administrator : null },
+        { name, description, options, defaultMemberPermissions: adminOnly ? PermissionFlagsBits.Administrator : null },
         config.GUILD_ID,
       );
     } catch (error) {
