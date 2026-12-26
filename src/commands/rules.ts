@@ -8,7 +8,7 @@ const RULES_IMAGE = fileURLToPath(new URL('../../images/rules.png', import.meta.
 const SEPARATOR_IMAGE = fileURLToPath(new URL('../../images/separator.png', import.meta.url));
 
 export default {
-  name: 'send-rules',
+  name: 'rules',
   description: 'ابعت قوانين السيرفر',
   adminOnly: true,
   async run(interaction) {
