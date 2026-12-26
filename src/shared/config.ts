@@ -1,4 +1,4 @@
-import config from '../config.json' with { type: 'json' };
+import config from '../../config.json' with { type: 'json' };
 
 export const { CLIENT_ID, GUILD_ID, WELCOME_CHANNEL_ID, icons, games, rules } = config;
 

@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { EmbedBuilder, MessageFlags } from 'discord.js';
 import type { Command } from '../command.ts';
-import { EMBED_COLOR, rules } from '../config.ts';
+import { EMBED_COLOR, rules } from '../shared/config.ts';
 import { alignRight } from '../shared/lib.ts';
 
 const RULES_IMAGE = fileURLToPath(new URL('../../images/rules.png', import.meta.url));

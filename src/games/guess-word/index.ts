@@ -1,6 +1,6 @@
 import { Events, MessageFlags } from 'discord.js';
 import type { Client, Message } from 'discord.js';
-import { GUILD_ID, games, icons } from '../../config.ts';
+import { GUILD_ID, games, icons } from '../../shared/config.ts';
 import { callGemini } from '../../shared/gemini.ts';
 import { Game } from './game.ts';
 

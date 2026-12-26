@@ -12,7 +12,7 @@ import {
 } from 'discord.js';
 import type { User } from 'discord.js';
 import type { Command } from './command.ts';
-import * as config from './config.ts';
+import * as config from './shared/config.ts';
 import { registerGuessWord } from './games/guess-word/index.ts';
 
 const JOIN_IMAGE = fileURLToPath(new URL('../images/join.png', import.meta.url));
