@@ -68,7 +68,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
     'مبسوطين إنك معانا، والمستنقع بيتك ومطرحك! 🐸',
     '',
     `قبل أي حاجة، ياريت قراية القوانين في <#${config.RULES_CHANNEL_ID}>`,
-    `وبعدها مستنيين سلامك علينا في <#${config.CHAT_CHANNEL_ID}>`,
+    `وبعدها مستنيين سلامك علينا في <#${config.GENERAL_CHAT_CHANNEL_ID}>`,
   ].join('\n');
   await sendMemberEmbed(member.user, 'أهلاً وسهلاً!', description, JOIN_IMAGE);
 });

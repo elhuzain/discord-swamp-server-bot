@@ -3,7 +3,7 @@
   "GUILD_ID": "",
   "WELCOME_CHANNEL_ID": "",
   "RULES_CHANNEL_ID": "",
-  "CHAT_CHANNEL_ID": "",
+  "GENERAL_CHAT_CHANNEL_ID": "",
   "EMBED_COLOR": "f5f0dc",
   "icons": {
     "x": "<:x_:1586175429608345690>",
