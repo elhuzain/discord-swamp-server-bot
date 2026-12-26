@@ -1,5 +1,5 @@
 import { Events, MessageFlags } from 'discord.js';
-import type { Client } from 'discord.js';
+import type { Client, Message } from 'discord.js';
 import { GUILD_ID, icons } from '../../config.ts';
 import { Game } from './game.ts';
 import { askGemini } from './gemini.ts';
@@ -62,28 +62,35 @@ export function registerGuessWord(client: Client): void {
     await message.reply(correct ? `${icons.check} صح! الكلمة هي ${game.secretWord.word}` : `${icons.x} غلط`).catch(console.error);
   });
 
-  client.on(Events.MessageCreate, async (message) => {
-    if (message.author.bot || !game.isRunning || !message.content.startsWith('سؤال:')) return;
+  client.on(Events.MessageCreate, handleQuestion);
 
-    const question = message.content.slice('سؤال:'.length).trim();
-    if (!question) return;
-
-    if (question.split(/\s+/).length > MAX_QUESTION_WORDS) {
-      await message.reply(`السؤال طويل أوي! آخرك ${MAX_QUESTION_WORDS} كلمات`).catch(console.error);
-      return;
-    }
-
-    const reply = await message.reply(`جايلك اهو.. ${icons.loading}`).catch(console.error);
-    if (!reply) return;
-
-    try {
-      const answer = await askGemini(game.secretWord.word, question);
-      game.questions.push(question);
-
-      await reply.edit({ content: answer, allowedMentions: { parse: [] } });
-    } catch (error) {
-      console.error(error);
-      await reply.edit('حصلت مشكلة، جرب تاني').catch(console.error);
-    }
+  client.on(Events.MessageUpdate, async (oldMessage, newMessage) => {
+    if (oldMessage.content === newMessage.content) return;
+    await handleQuestion(newMessage);
   });
+}
+
+async function handleQuestion(message: Message): Promise<void> {
+  if (message.author.bot || !game.isRunning || !message.content.startsWith('سؤال:')) return;
+
+  const question = message.content.slice('سؤال:'.length).trim();
+  if (!question) return;
+
+  if (question.split(/\s+/).length > MAX_QUESTION_WORDS) {
+    await message.reply(`السؤال طويل أوي! آخرك ${MAX_QUESTION_WORDS} كلمات`).catch(console.error);
+    return;
+  }
+
+  const reply = await message.reply(`جايلك اهو.. ${icons.loading}`).catch(console.error);
+  if (!reply) return;
+
+  try {
+    const answer = await askGemini(game.secretWord.word, question);
+    game.questions.push(question);
+
+    await reply.edit({ content: answer, allowedMentions: { parse: [] } });
+  } catch (error) {
+    console.error(error);
+    await reply.edit('حصلت مشكلة، جرب تاني').catch(console.error);
+  }
 }
