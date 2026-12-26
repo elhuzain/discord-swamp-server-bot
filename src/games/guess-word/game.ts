@@ -5,7 +5,8 @@ export class Game {
   isRunning = false;
   initiatorId = '';
   secretWord: Word = this.pickWord();
-  questions: string[] = [];
+  attempts = 0;
+  questions = 0;
   guesses: string[] = [];
 
   canStartGame(): boolean {
@@ -21,7 +22,8 @@ export class Game {
   endGame(): void {
     this.isRunning = false;
     this.initiatorId = '';
-    this.questions = [];
+    this.attempts = 0;
+    this.questions = 0;
     this.guesses = [];
   }
 

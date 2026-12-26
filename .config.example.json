@@ -7,5 +7,11 @@
     "x": "<:x_:1586175429608345690>",
     "loading": "<a:loading:1586168914528829682>",
     "check": "<:check:1586175383156297862>"
+  },
+  "games": {
+    "guess-word": {
+      "maxAttempts": 6,
+      "maxQuestions": 10
+    }
   }
 }

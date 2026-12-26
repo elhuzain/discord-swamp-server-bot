@@ -1,6 +1,6 @@
 import config from '../config.json' with { type: 'json' };
 
-export const { CLIENT_ID, GUILD_ID, WELCOME_CHANNEL_ID, icons } = config;
+export const { CLIENT_ID, GUILD_ID, WELCOME_CHANNEL_ID, icons, games } = config;
 
 // Stored as a hex string in config.json; discord.js takes a number.
 export const EMBED_COLOR = Number.parseInt(config.EMBED_COLOR.replace('#', ''), 16);

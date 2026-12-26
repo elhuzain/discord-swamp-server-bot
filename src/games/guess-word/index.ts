@@ -1,9 +1,10 @@
 import { Events, MessageFlags } from 'discord.js';
 import type { Client, Message } from 'discord.js';
-import { GUILD_ID, icons } from '../../config.ts';
+import { GUILD_ID, games, icons } from '../../config.ts';
 import { Game } from './game.ts';
 import { askGemini } from './gemini.ts';
 
+const { maxAttempts, maxQuestions } = games['guess-word'];
 const MAX_QUESTION_WORDS = 10;
 
 const START_MESSAGE = `**اللعبة بدأت!** 🐸
@@ -57,9 +58,17 @@ export function registerGuessWord(client: Client): void {
     if (!guess) return;
 
     game.guesses.push(guess);
-    const correct = game.isCorrect(guess);
-    if (correct) game.endGame();
-    await message.reply(correct ? `${icons.check} صح! الكلمة هي ${game.secretWord.word}` : `${icons.x} غلط`).catch(console.error);
+    game.attempts++;
+
+    let result = `${icons.x} غلط\nالمحاولات الباقية: \`${maxAttempts - game.attempts}\``;
+    if (game.isCorrect(guess)) {
+      game.endGame();
+      result = `${icons.check} صح! الكلمة هي ${game.secretWord.word}`;
+    } else if (game.attempts >= maxAttempts) {
+      game.endGame();
+      result = `${icons.x} غلط! المحاولات خلصت، الكلمة كانت ${game.secretWord.word}`;
+    }
+    await message.reply(result).catch(console.error);
   });
 
   client.on(Events.MessageCreate, handleQuestion);
@@ -81,16 +90,25 @@ async function handleQuestion(message: Message): Promise<void> {
     return;
   }
 
+  if (game.questions >= maxQuestions) {
+    await message.reply('الأسئلة خلصت! خمنوا الكلمة بـ **خمن:**').catch(console.error);
+    return;
+  }
+
+  // Counted before asking, so questions sent at the same time can't go over the limit.
+  game.questions++;
+  const remaining = maxQuestions - game.questions;
+
   const reply = await message.reply(`جايلك اهو.. ${icons.loading}`).catch(console.error);
   if (!reply) return;
 
   try {
     const answer = await askGemini(game.secretWord.word, question);
-    game.questions.push(question);
-
-    await reply.edit({ content: answer, allowedMentions: { parse: [] } });
+    await reply.edit({ content: `${answer}\nالأسئلة الباقية: \`${remaining}\``, allowedMentions: { parse: [] } });
   } catch (error) {
     console.error(error);
+    // A failed question doesn't count.
+    if (game.questions > 0) game.questions--;
     await reply.edit('حصلت مشكلة، جرب تاني').catch(console.error);
   }
 }
