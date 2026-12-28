@@ -1,21 +1,15 @@
 import { readdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import {
-  AttachmentBuilder,
   Client,
-  EmbedBuilder,
   Events,
   GatewayIntentBits,
   MessageFlags,
   Partials,
   PermissionFlagsBits,
 } from 'discord.js';
-import type { User } from 'discord.js';
-import type { Command } from './command.ts';
+import type { Command, Handler } from './types.ts';
 import * as config from './shared/config.ts';
 import { registerGuessWord } from './games/guess-word/index.ts';
-
-const JOIN_IMAGE = fileURLToPath(new URL('../images/join.png', import.meta.url));
 
 const client = new Client({
   intents: [
@@ -28,57 +22,24 @@ const client = new Client({
   partials: [Partials.GuildMember],
 });
 
-async function sendMemberEmbed(
-  user: User,
-  title: string,
-  description: string,
-  imagePath?: string,
-): Promise<void> {
-  const embed = new EmbedBuilder()
-    .setColor(config.EMBED_COLOR)
-    .setTitle(title)
-    .setDescription(description)
-    .setThumbnail(user.displayAvatarURL());
-  const files: AttachmentBuilder[] = [];
-
-  if (imagePath) {
-    files.push(new AttachmentBuilder(imagePath, { name: 'image.png' }));
-    embed.setImage('attachment://image.png');
-  }
-
-  try {
-    const channel = await client.channels.fetch(config.WELCOME_CHANNEL_ID);
-    if (!channel?.isSendable()) {
-      throw new Error('WELCOME_CHANNEL_ID is not a channel the bot can send messages in');
-    }
-    await channel.send({ embeds: [embed], files });
-  } catch (error) {
-    console.error(`Could not send "${title}" embed for ${user.tag}:`, error);
-  }
-}
-
 client.once(Events.ClientReady, (readyClient) => {
   console.log(`Logged in as ${readyClient.user.tag}`);
 });
 
-client.on(Events.GuildMemberAdd, async (member) => {
-  console.log(`${member.user.tag} joined`);
-  const description = [
-    `السيرفر نوّر بيك يا ${member}`,
-    'مبسوطين إنك معانا، والمستنقع بيتك ومطرحك! 🐸',
-    '',
-    `قبل أي حاجة، ياريت قراية القوانين في <#${config.RULES_CHANNEL_ID}>`,
-    `وبعدها مستنيين سلامك علينا في <#${config.GENERAL_CHAT_CHANNEL_ID}>`,
-  ].join('\n');
-  await sendMemberEmbed(member.user, 'أهلاً وسهلاً!', description, JOIN_IMAGE);
-});
-
-client.on(Events.GuildMemberRemove, async (member) => {
-  console.log(`${member.user.tag} left`);
-  await sendMemberEmbed(member.user, 'مع السلامة!', `هنفتقدك يا **${member.user.tag}**`);
-});
-
 registerGuessWord(client);
+
+// Every file in src/handlers handles one event.
+const handlersFolder = new URL('./handlers/', import.meta.url);
+
+for (const file of await readdir(handlersFolder)) {
+  if (!file.endsWith('.ts')) continue;
+  const handler: Handler | undefined = (await import(new URL(file, handlersFolder).href)).default;
+  if (!handler?.name || typeof handler.run !== 'function') {
+    throw new Error(`src/handlers/${file} must export a name and run function`);
+  }
+  // TypeScript can't tell which event a loaded file is for, so the arguments are untyped here.
+  client.on(handler.name, handler.run as (...args: any[]) => Promise<void>);
+}
 
 // Every file in src/commands is a command.
 const commands = new Map<string, Command>();

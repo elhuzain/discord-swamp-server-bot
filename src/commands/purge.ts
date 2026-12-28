@@ -1,5 +1,5 @@
 import { ApplicationCommandOptionType, MessageFlags } from 'discord.js';
-import type { Command } from '../command.ts';
+import type { Command } from '../types.ts';
 
 // The most messages Discord lets a bot delete at once.
 const MAX_MESSAGES = 100;

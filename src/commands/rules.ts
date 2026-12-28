@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { EmbedBuilder, MessageFlags } from 'discord.js';
-import type { Command } from '../command.ts';
+import type { Command } from '../types.ts';
 import { EMBED_COLOR, rules } from '../shared/config.ts';
 import { alignRight } from '../shared/lib.ts';
 

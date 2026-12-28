@@ -80,9 +80,10 @@ Slash commands are registered each time the bot starts. Restart it after changin
 ```
 images/               Images used in messages
 src/
-  index.ts            Starts the bot, sends welcome messages, loads commands
-  command.ts          The shape of a command file
+  index.ts            Starts the bot, loads handlers and commands
+  types.ts            The shapes of command and handler files
   commands/           One file per slash command
+  handlers/           One file per server event, such as a member joining
   games/guess-word/   The game: its commands, messages, state and word list
   shared/             Config, Gemini and helper functions
 ```
@@ -92,7 +93,7 @@ src/
 Create a file in `src/commands/` and restart the bot. It is loaded automatically.
 
 ```ts
-import type { Command } from '../command.ts';
+import type { Command } from '../types.ts';
 
 export default {
   name: 'ping',
