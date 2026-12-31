@@ -21,17 +21,20 @@ export default {
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
     const imageEmbed = new EmbedBuilder().setColor(EMBED_COLOR).setImage('attachment://rules.png');
-    // One embed per rule: embed titles are larger than normal text and, unlike ### headings, can align right.
-    const ruleEmbeds = rules.map((rule, i) =>
-      new EmbedBuilder()
-        .setColor(EMBED_COLOR)
-        .setTitle(alignRight(`${i + 1}. ${rule.title}`))
-        .setDescription(alignRight(rule.description))
-        .setImage('attachment://separator.png'),
-    );
+    const rulesEmbed = new EmbedBuilder()
+      .setColor(EMBED_COLOR)
+      .addFields(
+        rules.map((rule, i) => ({
+          name: alignRight(`${i + 1}. ${rule.title}`),
+          value: alignRight(rule.description),
+        })),
+      )
+      .setImage('attachment://separator.png');
 
-    await interaction.channel.send({ embeds: [imageEmbed], files: [RULES_IMAGE] });
-    await interaction.channel.send({ embeds: ruleEmbeds, files: [SEPARATOR_IMAGE] });
+    await interaction.channel.send({
+      embeds: [imageEmbed, rulesEmbed],
+      files: [RULES_IMAGE, SEPARATOR_IMAGE],
+    });
     await interaction.editReply('تم إرسال القوانين');
   },
 } satisfies Command;

@@ -85,7 +85,7 @@ Neither file is committed to git.
 | `icons` | The emojis used in replies. The bot must be in the server they come from |
 | `colors` | The colors `/setup-colors` creates roles for, each with a `name` and a `hex` code |
 | `games` | The number of attempts and questions per round |
-| `rules` | The title and description of each rule, up to 10 |
+| `rules` | The title and description of each rule, up to 25 |
 
 To copy IDs, turn on **Developer Mode** in Discord's advanced settings, then right-click a server or channel.
 
