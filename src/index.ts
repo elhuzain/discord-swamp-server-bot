@@ -9,7 +9,7 @@ import {
 } from 'discord.js';
 import type { Command, Handler } from './types.ts';
 import * as config from './shared/config.ts';
-import { registerGuessWord } from './games/guess-word/index.ts';
+import { registerGuessWord } from './features/guess-word/index.ts';
 
 const client = new Client({
   intents: [
