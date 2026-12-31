@@ -6,7 +6,7 @@ A Discord bot for a single server, built with [discord.js](https://discord.js.or
 
 - **Welcome and goodbye messages** when members join or leave.
 - **Guess the word**, a group game where players question the bot, which answers using Google Gemini.
-- **Chat reviver**, which posts conversation starters and polls in the general chat.
+- **Chat reviver**, which posts questions in the general chat. They come from the [Truth or Dare API](https://api.truthordarebot.xyz) and are translated to Egyptian Arabic using Google Gemini.
 - **Server rules**, posted by an admin with one command.
 - **Bulk message deletion** for admins.
 
@@ -87,7 +87,7 @@ src/
   handlers/             One file per server event, such as a member joining
   features/
     guess-word/         The game: its commands, messages, state and word list
-    chat-reviver/       Posts conversation starters: the timer and the message list
+    chat-reviver/       Posts questions: the timer, the API client and the translation
   shared/               Config, Gemini and helper functions
 ```
 
