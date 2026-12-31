@@ -4,7 +4,7 @@ import { callGemini } from '../../shared/gemini.ts';
 import { fetchTruth, fetchWouldYouRather } from './api.ts';
 
 const CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000; // 2 hours
-const POLL_DURATION_HOURS = 0.16; // 10 minutes
+const POLL_DURATION_HOURS = 1; // 1 hour
 
 // Discord's limits for polls.
 const MAX_POLL_QUESTION_LENGTH = 300;
