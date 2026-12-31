@@ -6,6 +6,7 @@ A Discord bot for a single server, built with [discord.js](https://discord.js.or
 
 - **Welcome and goodbye messages** when members join or leave.
 - **Guess the word**, a group game where players question the bot, which answers using Google Gemini.
+- **Chat reviver**, which posts conversation starters and polls in the general chat.
 - **Server rules**, posted by an admin with one command.
 - **Bulk message deletion** for admins.
 
@@ -28,7 +29,7 @@ In the [Discord Developer Portal](https://discord.com/developers/applications), 
 
 1. Under **Bot**, turn on **Server Members Intent** and **Message Content Intent**. The bot can't log in without them.
 2. Invite it to your server with the `bot` and `applications.commands` scopes.
-3. Give it these permissions: View Channels, Send Messages, Embed Links, Attach Files, Read Message History, Manage Messages and Use External Emojis.
+3. Give it these permissions: View Channels, Send Messages, Embed Links, Attach Files, Read Message History, Manage Messages, Use External Emojis and Create Polls.
 
 ### 2. Install
 
@@ -86,6 +87,7 @@ src/
   handlers/             One file per server event, such as a member joining
   features/
     guess-word/         The game: its commands, messages, state and word list
+    chat-reviver/       Posts conversation starters: the timer and the message list
   shared/               Config, Gemini and helper functions
 ```
 

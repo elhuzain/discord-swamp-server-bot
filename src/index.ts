@@ -10,6 +10,7 @@ import {
 import type { Command, Handler } from './types.ts';
 import * as config from './shared/config.ts';
 import { registerGuessWord } from './features/guess-word/index.ts';
+import { registerChatReviver } from './features/chat-reviver/index.ts';
 
 const client = new Client({
   intents: [
@@ -27,6 +28,7 @@ client.once(Events.ClientReady, (readyClient) => {
 });
 
 registerGuessWord(client);
+registerChatReviver(client);
 
 // Every file in src/handlers handles one event.
 const handlersFolder = new URL('./handlers/', import.meta.url);
