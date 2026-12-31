@@ -3,7 +3,7 @@ import { GENERAL_CHAT_CHANNEL_ID } from '../../shared/config.ts';
 import { callGemini } from '../../shared/gemini.ts';
 import { fetchTruth, fetchWouldYouRather } from './api.ts';
 
-const CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000; // 2 hours
+const CHECK_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
 const POLL_DURATION_HOURS = 1; // 1 hour
 
 // Discord's limits for polls.
