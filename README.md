@@ -6,7 +6,7 @@ A Discord bot for a single server, built with [discord.js](https://discord.js.or
 
 - **Welcome and goodbye messages** when members join or leave.
 - **Guess the word**, a group game where players question the bot, which answers using Google Gemini.
-- **Chat reviver**, which posts questions in the general chat. They come from the [Truth or Dare API](https://api.truthordarebot.xyz) and are translated to Egyptian Arabic using Google Gemini.
+- **Chat reviver**, which posts questions and "would you rather" polls in the general chat. They come from the [Truth or Dare API](https://api.truthordarebot.xyz) and are translated to Egyptian Arabic using Google Gemini.
 - **Server rules**, posted by an admin with one command.
 - **Bulk message deletion** for admins.
 
@@ -29,7 +29,20 @@ In the [Discord Developer Portal](https://discord.com/developers/applications), 
 
 1. Under **Bot**, turn on **Server Members Intent** and **Message Content Intent**. The bot can't log in without them.
 2. Invite it to your server with the `bot` and `applications.commands` scopes.
-3. Give it these permissions: View Channels, Send Messages, Embed Links, Attach Files, Read Message History, Manage Messages, Use External Emojis and Create Polls.
+3. Give it these permissions:
+
+| Permission | Where | What it's for |
+|---|---|---|
+| View Channels | Every channel the bot uses | Seeing the channels and their messages |
+| Send Messages | Every channel the bot uses | All of the bot's messages |
+| Read Message History | General chat, and wherever the game or `/purge` is used | Replying to players, checking the last message in the chat, and finding messages to delete |
+| Embed Links | Welcome and rules channels | Welcome and goodbye messages, and the rules |
+| Attach Files | Welcome and rules channels | The images in those messages |
+| Use External Emojis | Wherever the game is played | The `icons` from `config.json`, if they come from another server |
+| Create Polls | General chat | The chat reviver's "would you rather" polls |
+| Manage Messages | Wherever `/purge` is used | Deleting messages in bulk |
+
+The bot doesn't need the Administrator permission.
 
 ### 2. Install
 
@@ -87,7 +100,7 @@ src/
   handlers/             One file per server event, such as a member joining
   features/
     guess-word/         The game: its commands, messages, state and word list
-    chat-reviver/       Posts questions: the timer, the API client and the translation
+    chat-reviver/       Posts questions and polls: the timer, the API client and the translation
   shared/               Config, Gemini and helper functions
 ```
 
