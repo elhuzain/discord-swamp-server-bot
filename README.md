@@ -7,6 +7,7 @@ A Discord bot for a single server, built with [discord.js](https://discord.js.or
 - **Welcome and goodbye messages** when members join or leave.
 - **Guess the word**, a group game where players question the bot, which answers using Google Gemini.
 - **Chat reviver**, which posts questions and "would you rather" polls in the general chat. They come from the [Truth or Dare API](https://api.truthordarebot.xyz) and are translated to Egyptian Arabic using Google Gemini.
+- **Color roles**, which members pick from a dropdown to change the color of their name.
 - **Server rules**, posted by an admin with one command.
 - **Bulk message deletion** for admins.
 
@@ -17,6 +18,8 @@ A Discord bot for a single server, built with [discord.js](https://discord.js.or
 | `/خمن` | Everyone | Starts a round of guess the word |
 | `/استسلام` | Whoever started the round | Ends the round and reveals the word |
 | `/rules` | Admins | Posts the server rules in the current channel |
+| `/setup-colors` | Admins | Creates a role for each color in `config.json`, with no permissions. Skips roles that already exist |
+| `/send-colors` | Admins | Posts the color picker in the color channel, or updates it if it's already there. Run `/setup-colors` first |
 | `/purge count` | Admins | Deletes the last 1 to 100 messages in the channel. Skips messages older than 14 days, which Discord doesn't allow deleting in bulk |
 
 ## Setup
@@ -35,14 +38,17 @@ In the [Discord Developer Portal](https://discord.com/developers/applications), 
 |---|---|---|
 | View Channels | Every channel the bot uses | Seeing the channels and their messages |
 | Send Messages | Every channel the bot uses | All of the bot's messages |
-| Read Message History | General chat, and wherever the game or `/purge` is used | Replying to players, checking the last message in the chat, and finding messages to delete |
-| Embed Links | Welcome and rules channels | Welcome and goodbye messages, and the rules |
-| Attach Files | Welcome and rules channels | The images in those messages |
+| Read Message History | General chat, color channel, and wherever the game or `/purge` is used | Replying to players, checking the last message in the chat, updating the color picker, and finding messages to delete |
+| Embed Links | Welcome, rules and color channels | Welcome and goodbye messages, the rules, and the color picker |
+| Attach Files | Welcome, rules and color channels | The images in those messages |
 | Use External Emojis | Wherever the game is played | The `icons` from `config.json`, if they come from another server |
 | Create Polls | General chat | The chat reviver's "would you rather" polls |
 | Manage Messages | Wherever `/purge` is used | Deleting messages in bulk |
+| Manage Roles | The whole server | Creating the color roles, and giving them to members |
 
 The bot doesn't need the Administrator permission.
+
+For the color roles to work, drag the bot's own role above them in the server's role settings, and drag them above any other colored roles.
 
 ### 2. Install
 
@@ -74,8 +80,10 @@ Neither file is committed to git.
 | `WELCOME_CHANNEL_ID` | The channel for welcome and goodbye messages |
 | `RULES_CHANNEL_ID` | The rules channel, linked in the welcome message |
 | `GENERAL_CHAT_CHANNEL_ID` | The main chat channel, linked in the welcome message |
+| `COLOR_CHANNEL_ID` | The channel where `/send-colors` posts the color picker |
 | `EMBED_COLOR` | The color of the bot's embeds, as a hex code |
 | `icons` | The emojis used in replies. The bot must be in the server they come from |
+| `colors` | The colors `/setup-colors` creates roles for, each with a `name` and a `hex` code |
 | `games` | The number of attempts and questions per round |
 | `rules` | The title and description of each rule, up to 10 |
 
